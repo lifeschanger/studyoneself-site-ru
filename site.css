@@ -358,9 +358,12 @@ cite {
   padding: 12px 6px;
   border-top: 1px solid var(--line);
 }
-.links a:after {
-  content: "↗";
-  font-size: 21px;
+.social-icon {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  fill: currentColor;
+  color: var(--link-ink, var(--ink));
 }
 .links img {
   width: 64px;
@@ -638,9 +641,6 @@ footer.mast {
   border-inline-start: 3px solid var(--rail, transparent);
   padding-inline: 12px;
 }
-.links a::after {
-  transform: translate(var(--step, 0), calc(-1 * var(--step, 0)));
-}
 summary::after {
   display: grid;
   place-items: center;
@@ -678,12 +678,12 @@ details[open] summary::after {
   .mast nav a, .mail, .text-link, .button, .links a, summary {
     transition: background-color 160ms ease, color 160ms ease, border-inline-start-color 160ms ease;
   }
-  .mast nav a::after, .button span, .links a::after {
+  .mast nav a::after, .button span {
     transition: transform 160ms ease-out, opacity 160ms ease-out;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .button span, .links a::after { transform: none; }
+  .button span { transform: none; }
 }
 
 header.mast { justify-content: flex-end; min-height: 56px; }
