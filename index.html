@@ -1,586 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Медитация для начинающих. Осознанный образ жизни. Гармония с окружающим миром.">
-  <title>Study Oneself</title>
-  <style>
-    @font-face {
-      font-family: Lato;
-      src: url("assets/Lato-Regular.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    :root {
-      --paper: #000000;
-      --ink: #ffffff;
-      --sun: #ef4136;
-      --line: #ffffff;
-      --on-photo: #ffffff;
-      --scrim: rgba(0, 0, 0, 0.56);
-    }
-
-    * { box-sizing: border-box; }
-
-    html { -webkit-text-size-adjust: 100%; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Lato, sans-serif;
-      font-size: 1rem;
-      line-height: 1.5;
-      overscroll-behavior-y: contain;
-    }
-
-    .page {
-      min-height: 100dvh;
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    .vh {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .skip {
-      position: absolute;
-      left: 1rem;
-      top: 1rem;
-      z-index: 2;
-      padding: 0.75rem 1rem;
-      background: var(--paper);
-      color: var(--ink);
-      transform: translateY(-12rem);
-    }
-
-    .skip:focus { transform: none; }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    a:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 3px;
-    }
-
-    .social a,
-    .mail a { transition: opacity 120ms ease-out; }
-
-    .social a:active,
-    .mail a:active { opacity: 0.72; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .social a,
-      .mail a { transition: none; }
-    }
-
-    h1, h2, h3, h4 { font-weight: 400; text-wrap: balance; }
-
-    h1 { margin: 0; }
-
-    h1 img {
-      display: block;
-      width: min(86%, 19rem);
-      height: auto;
-      margin: 0 auto;
-    }
-
-    h2 { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.3; }
-    h3 { margin: 0 0 0.5rem; font-size: 1.25rem; line-height: 1.3; }
-    h4 { margin: 0 0 0.5rem; font-size: 1.35rem; line-height: 1.3; }
-
-    .hero {
-      background: #000000;
-      color: var(--on-photo);
-    }
-
-    .hero-band { display: none; }
-
-    .hero-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100dvh;
-      padding:
-        max(2rem, env(safe-area-inset-top))
-        1.5rem
-        max(2rem, env(safe-area-inset-bottom));
-      text-align: center;
-    }
-
-    .hero-photo,
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .hero-photo {
-      object-fit: cover;
-      object-position: center 42%;
-    }
-
-    .hero-scrim { background: var(--scrim); }
-
-    .hero-inner { position: relative; z-index: 1; width: 100%; }
-
-    .lede {
-      margin: 1.75rem 0 0;
-      font-size: 1.125rem;
-      line-height: 1.5;
-    }
-
-    .block { padding: 3rem 1.5rem; }
-
-    .about p { margin: 0; }
-    .about p + p { margin-top: 1rem; }
-
-    .portrait {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .person .block { padding-top: 1.5rem; }
-    .person p { margin: 0; }
-
-    .topics {
-      padding: 0 1.5rem 3rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .topics article {
-      margin: 0;
-      padding: 1.25rem;
-      border: 1px solid var(--line);
-    }
-
-    .topics p { margin: 0; }
-
-    .haiku {
-      position: relative;
-      display: flex;
-      align-items: center;
-      min-height: 22rem;
-      background: #000000;
-      color: var(--on-photo);
-    }
-
-    .haiku-photo,
-    .haiku-scrim {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .haiku-photo {
-      object-fit: cover;
-      object-position: 68% 62%;
-    }
-
-    .haiku-scrim { background: rgba(0, 0, 0, 0.48); }
-
-    .haiku blockquote {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      margin: 0;
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-    }
-
-    .haiku p {
-      margin: 0;
-      font-size: 1.375rem;
-      line-height: 1.45;
-    }
-
-    .haiku footer { margin-top: 1rem; font-size: 1rem; }
-    .haiku cite { font-style: normal; }
-
-    .social { padding: 3rem 1.5rem; }
-
-    .note { margin: 0 0 1.5rem; }
-
-    .social ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .social a {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      min-height: 4.5rem;
-      padding: 1rem;
-      border: 1px solid var(--line);
-      background: var(--paper);
-    }
-
-    .social a.ig::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 3px;
-      background: var(--sun);
-    }
-
-    .meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      min-width: 0;
-    }
-
-    .name { font-size: 1.125rem; }
-    .addr { overflow-wrap: anywhere; }
-
-    .social img {
-      flex: none;
-      width: 6rem;
-      height: 6rem;
-      background: #ffffff;
-    }
-
-    .jobs { padding: 0 1.5rem 3rem; }
-    .jobs .lead { margin: 0 0 1.5rem; }
-    .jobs h3 { margin: 0 0 0.75rem; color: var(--sun); font-size: 1.125rem; }
-    .team + .team { margin-top: 2.5rem; }
-    .jobs article p { margin: 0; }
-    .jobs article p + p { margin-top: 0.75rem; }
-    .jobs ul { margin: 0.75rem 0 0; padding-left: 1.15rem; }
-    .jobs li + li { margin-top: 0.35rem; }
-
-    .mail { margin: 1.5rem 0 0; }
-    .mail a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.75rem;
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-    }
-
-    .foot {
-      padding: 3rem 1.5rem max(2rem, env(safe-area-inset-bottom));
-      text-align: center;
-    }
-
-    .foot img {
-      width: 4.5rem;
-      height: auto;
-    }
-
-    .foot p { margin: 1rem 0 0; }
-
-    @media (min-width: 48rem) {
-      .hero-stage { container-type: inline-size; }
-
-      h1 img { width: min(86%, clamp(19rem, 46cqi, 28rem)); }
-
-      .lede { font-size: clamp(1.125rem, 0.45rem + 2.1cqi, 1.85rem); }
-
-      .about.block {
-        container-type: inline-size;
-        max-width: min(46rem, 92%);
-        margin-inline: auto;
-        padding-inline: 2rem;
-        padding-block: clamp(3rem, 6cqi, 5rem);
-      }
-
-      .about p { font-size: clamp(1.125rem, 0.4rem + 2.2cqi, 1.75rem); }
-      .about p + p { margin-top: 0.7em; }
-
-      .person {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-items: center;
-        max-width: 76rem;
-        margin-inline: auto;
-      }
-
-      .person {
-        padding-bottom: clamp(2.75rem, 4vw, 4.5rem);
-      }
-
-      .person .block {
-        container-type: inline-size;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        max-width: 36rem;
-        padding: 3rem 3rem 3rem 2.5rem;
-      }
-
-      .person h2 {
-        font-size: clamp(1.85rem, 0.55rem + 5cqi, 2.5rem);
-      }
-
-      .person p {
-        font-size: clamp(1.2rem, 0.35rem + 3.4cqi, 1.65rem);
-        line-height: 1.45;
-      }
-
-      .topics {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        align-items: stretch;
-        max-width: 76rem;
-        margin-inline: auto;
-        padding: 0 2rem 4rem;
-      }
-
-      .haiku { min-height: 70vh; justify-content: center; }
-      .haiku blockquote { width: min(100%, 36rem); }
-
-      .social {
-        max-width: 76rem;
-        margin-inline: auto;
-        padding-inline: 2rem;
-      }
-
-      .social ul {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
-      }
-
-      .jobs {
-        max-width: 40rem;
-        margin-inline: auto;
-        padding-inline: 2rem;
-      }
-
-      .foot { padding-top: 4rem; }
-    }
-
-    @media (min-width: 64rem) {
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) min(42rem, 46vw) minmax(0, 1fr);
-        min-height: 100dvh;
-      }
-
-      .hero-stage {
-        min-height: 100dvh;
-        background: #000000;
-      }
-
-      h1 img { width: min(92%, 36rem); }
-
-      .lede {
-        font-size: clamp(1.35rem, 0.35rem + 4.8cqi, 2.75rem);
-        line-height: 1.35;
-        margin-top: clamp(1.75rem, 4cqi, 3rem);
-      }
-
-      .person h2 {
-        font-size: clamp(2.25rem, 0.3rem + 8cqi, 3.35rem);
-      }
-
-      .person p {
-        font-size: clamp(1.5rem, 0.2rem + 6cqi, 2.2rem);
-        line-height: 1.4;
-      }
-
-      .topics h3 {
-        font-size: clamp(1.4rem, 0.55rem + 1.15vw, 1.9rem);
-      }
-
-      .topics p {
-        font-size: clamp(1.125rem, 0.45rem + 0.9vw, 1.5rem);
-        line-height: 1.45;
-      }
-
-      .haiku p {
-        font-size: clamp(1.65rem, 0.55rem + 1.7vw, 2.45rem);
-      }
-
-      .haiku footer {
-        font-size: clamp(1.05rem, 0.4rem + 0.95vw, 1.45rem);
-      }
-
-      .social .note {
-        font-size: clamp(1.125rem, 0.45rem + 0.85vw, 1.45rem);
-      }
-
-      .social .name {
-        font-size: clamp(1.3rem, 0.45rem + 1vw, 1.7rem);
-      }
-
-      .jobs h2 {
-        font-size: clamp(1.75rem, 1.1rem + 1.2vw, 2.5rem);
-      }
-
-      .jobs .lead {
-        font-size: clamp(1.2rem, 0.85rem + 1vw, 1.85rem);
-        line-height: 1.45;
-      }
-
-      .jobs h3 { font-size: 1.25rem; }
-      .jobs h4 { font-size: 1.5rem; }
-
-      .jobs article p,
-      .jobs li {
-        font-size: 1.125rem;
-        line-height: 1.5;
-      }
-
-      .about.block {
-        max-width: min(76rem, 80vw);
-        padding-block: clamp(4rem, 6vw, 7rem);
-      }
-
-      .about p { font-size: clamp(1.5rem, 0.55rem + 2.6cqi, 3rem); }
-
-      .hero-photo,
-      .hero-scrim { display: none; }
-
-      .hero-band {
-        display: block;
-        min-height: 100dvh;
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: cover;
-      }
-
-      .hero-band-pagoda { background-image: url("assets/hero-pagoda.jpg"); }
-
-      .hero-band-fuji {
-        background-image: url("assets/hero-fuji.jpg");
-        background-position: center 42%;
-      }
-
-      .jobs {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 3rem;
-        row-gap: 1.5rem;
-        align-items: start;
-        max-width: 76rem;
-        margin-inline: auto;
-        padding: 0 2rem 4rem;
-      }
-
-      .jobs h2,
-      .jobs .lead,
-      .jobs .mail { grid-column: 1 / -1; }
-
-      .jobs h2,
-      .jobs .lead { margin-bottom: 0; }
-
-      .jobs .mail { margin-top: 0; }
-
-      .team + .team { margin-top: 0; }
-    }
-  </style>
-</head>
-<body>
-  <div class="page">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Медитация для начинающих. Осознанный образ жизни. Гармония с окружающим миром."
+    />
+    <title>Study Oneself — медитация для начинающих</title>
+
+    <link rel="icon" href="assets/symbol-night.svg" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body id="top">
     <a class="skip" href="#main">К содержанию</a>
-
-    <header class="hero">
-      <div class="hero-band hero-band-pagoda" aria-hidden="true"></div>
-      <div class="hero-stage">
-        <img class="hero-photo" src="assets/hero-fuji.jpg" alt="" width="928" height="2486" fetchpriority="high">
-        <div class="hero-scrim" aria-hidden="true"></div>
-        <div class="hero-inner">
-          <h1>
-            <img src="assets/logo-horizontal-light.svg" alt="Study Oneself" width="3161" height="1470">
-          </h1>
-          <p class="lede">
-            Медитация для начинающих.<br>
-            Осознанный образ жизни.<br>
-            Гармония с окружающим миром.
+    <header class="wrap mast">
+      <nav aria-label="Разделы сайта">
+        <a href="#topics">Темы</a><a href="#author">Автор</a
+        ><a href="#social">Соцсети</a><a href="#team">Команда</a>
+      </nav>
+    </header>
+    <main id="main">
+<section class="wrap hero seal"><img class="master" src="assets/logo-vertical-night.svg" alt="Study Oneself"><div class="intro"><h1>Медитация<br><em>для начинающих</em></h1><p>Осознанный образ жизни. Сон, спокойствие, привычки. Гармония с окружающим миром.</p></div></section>      <section id="author" class="wrap author">
+        <img
+          class="portrait"
+          src="assets/vladislav.jpg"
+          alt="Владислав, автор Study Oneself"
+          loading="lazy"
+        />
+        <div>
+          <div class="kicker"><i></i>Автор проекта</div>
+          <h2>Владислав</h2>
+          <p class="author-lead">
+            Я веду Study Oneself и пробую то, о чём рассказываю. Объясняю так, как сказал бы другу: что делать, где обычно сбиваются,
+            и что я сам заметил.
           </p>
         </div>
-      </div>
-      <div class="hero-band hero-band-fuji" aria-hidden="true"></div>
-    </header>
-
-    <main id="main">
-      <section class="about block" aria-labelledby="about-title">
-        <h2 id="about-title" class="vh">О проекте</h2>
-        <p>Study Oneself — медитация для начинающих и осознанный образ жизни.</p>
-        <p>Реальные практические советы по изменению себя.</p>
-        <p>Сон, спокойствие, привычки. Гармония с окружающим миром.</p>
       </section>
-
-      <section class="person" aria-labelledby="person-title">
-        <img class="portrait" src="assets/vladislav.jpg" alt="Портрет Владислава" width="748" height="926" loading="lazy">
-        <div class="block">
-          <h2 id="person-title">Владислав</h2>
-          <p>Я веду Study Oneself и пробую то, о чём рассказываю. Объясняю так, как сказал бы другу: что делать, где обычно сбиваются, и что я сам заметил.</p>
+<section id="pause" class="listening" data-stage="intro" aria-labelledby="listening-title">
+  <div class="wrap listening-layout">
+    <div class="listening-copy">
+      <h2 id="listening-title">Круги звука</h2>
+      <div aria-live="polite" aria-atomic="true" class="listening-prompt">
+        <h3>Послушайте, что вокруг.</h3>
+        <p>В этой практике звучит сама комната. Выберите удобное положение и отпустите взгляд от экрана. Между подсказками можно слушать столько, сколько хочется.</p>
+      </div>
+      <button class="listening-back" type="button" hidden>Завершить сейчас</button>
+      <a hidden class="listening-next" href="#topics">К темам проекта ↓</a>
+    </div>
+    <button class="listening-art" type="button" aria-describedby="listening-hint" hidden>
+      <span class="listening-scene" aria-hidden="true">
+        <span class="sound-rings"><i></i><i></i><i></i><i></i><i></i></span>
+        <img src="assets/symbol-night.svg" alt="" width="1200" height="1155">
+      </span>
+      <span class="listening-label">Начать слушать</span>
+    </button>
+    <p class="vh" id="listening-hint">Знак открывает следующую подсказку.</p>
+    <noscript><p>Прислушайтесь к звуку рядом, затем к звукам вдали. На несколько мгновений позвольте им звучать вместе.</p></noscript>
+  </div>
+</section>
+      <section class="topics" id="topics">
+        <div class="wrap">
+          <h2>Темы проекта</h2>
+          <div class="cards">
+            <article>
+              <div class="art sunrise" aria-hidden="true"><b></b></div>
+              <h3>Медитация для начинающих</h3>
+              <p>Как начать заниматься самому.</p>
+            </article>
+            <article>
+              <div class="art ripple" aria-hidden="true"><b></b></div>
+              <h3>Осознанный образ жизни</h3>
+              <p>Сон, спокойствие, привычки.</p>
+            </article>
+            <article>
+              <div class="art mountain" aria-hidden="true"><b></b></div>
+              <h3>Изменение себя</h3>
+              <p>Реальные практические советы. Гармония с окружающим миром.</p>
+            </article>
+          </div>
+          <a class="text-link" href="#haiku"
+            >К хайку о Фудзи <span aria-hidden="true">↓</span></a
+          >
         </div>
       </section>
-
-      <section class="topics" aria-labelledby="topics-title">
-        <h2 id="topics-title" class="vh">Темы</h2>
-        <article>
-          <h3>Медитация для начинающих</h3>
-          <p>Как начать заниматься самому.</p>
-        </article>
-        <article>
-          <h3>Осознанный образ жизни</h3>
-          <p>Сон, спокойствие, привычки.</p>
-        </article>
-        <article>
-          <h3>Изменение себя</h3>
-          <p>Реальные практические советы. Гармония с окружающим миром.</p>
-        </article>
-      </section>
-
-      <section class="haiku" aria-labelledby="haiku-title">
-        <h2 id="haiku-title" class="vh">Хайку</h2>
-        <img class="haiku-photo" src="assets/boat.jpg" alt="" width="1600" height="1130" loading="lazy">
-        <div class="haiku-scrim" aria-hidden="true"></div>
+      <section class="poem" id="haiku" aria-label="Хайку">
+        <div class="poem-art">
+          <div class="haiku-sign"><svg role="img" aria-label="Улитка на склоне Фудзи" xmlns="http://www.w3.org/2000/svg" viewBox="-100.00 -100.00 1200.00 1154.54" width="1200" height="1155">
+<title>Studyoneself symbol — inverted-transparent</title>
+<g id="symbol">
+<path id="sun" fill="#EF4136" d="M1000.00 499.98C1000.00 599.21 971.26 691.89 921.00 769.58C907.94 765.65 896.87 762.38 894.25 761.07C888.22 758.89 829.12 733.16 802.70 721.53C802.27 719.20 801.81 716.88 801.35 714.55C799.19 703.89 803.19 693.93 807.33 684.40C815.30 666.01 823.86 647.89 832.02 629.62C841.43 608.49 850.66 587.31 860.06 566.18C867.02 550.55 874.00 534.94 880.85 519.24C883.32 513.55 884.92 507.08 890.76 503.08C893.62 501.12 893.89 497.51 892.58 494.21C891.32 491.11 888.92 489.29 885.53 489.05C881.87 488.78 879.37 490.74 877.63 493.68C876.44 495.69 875.59 497.89 875.74 500.34C875.89 502.62 875.18 504.70 874.16 506.69C868.25 518.13 862.31 529.56 856.35 540.98C843.63 565.23 831.08 589.56 816.76 612.92C807.36 628.28 797.37 643.26 785.57 656.97C783.03 659.93 780.34 661.09 776.36 660.32C771.18 659.32 765.80 659.45 760.59 660.15C757.07 660.63 754.19 659.95 751.55 657.87C748.54 655.52 745.54 653.17 742.68 650.67C726.79 636.74 712.78 620.97 698.60 605.36C679.19 583.96 660.54 561.99 643.43 538.72C639.09 532.81 634.32 527.00 633.95 518.85C633.74 514.10 628.28 510.15 623.80 510.06C619.80 509.96 617.48 512.02 616.43 515.68C615.17 520.09 617.69 525.37 622.35 527.77C624.46 528.84 626.30 529.81 627.70 531.96C644.33 557.50 662.60 581.86 680.38 606.57C688.91 618.45 696.54 630.95 704.01 643.53C709.63 652.98 715.20 662.43 720.80 671.85C721.96 673.79 722.57 675.85 722.57 678.13L722.57 685.47C710.48 680.02 699.40 675.03 691.89 671.66C669.70 661.21 633.15 639.02 628.57 635.75C627.92 635.75 627.92 635.75 627.27 635.09C623.37 632.50 590.07 609.65 580.94 604.42C571.15 598.55 563.97 597.24 563.97 597.24C563.97 597.24 556.78 596.59 549.60 597.24C546.33 597.90 543.08 598.55 538.51 597.90C534.58 597.24 530.02 596.59 526.10 597.24C519.58 597.90 518.27 597.90 515.65 597.24L501.96 597.24C498.04 597.90 494.11 597.90 491.52 597.24L480.42 597.24C477.15 597.24 473.22 598.55 470.63 599.86L463.43 603.79C462.78 603.79 462.78 604.42 462.12 604.42C455.61 608.34 386.42 650.12 378.57 654.04C371.40 657.94 290.47 699.06 281.33 703.64L280.02 704.95C271.54 708.20 210.19 732.36 173.62 739.56C152.73 744.11 135.12 749.32 117.48 755.21C103.78 759.14 90.07 763.69 76.35 766.31C28.06 689.27 0.00 597.90 0.00 499.98C0.00 223.88 223.88 0.00 500.00 0.00C776.10 0.00 1000.00 223.88 1000.00 499.98Z"/>
+<path id="snail" fill="#FFFFFF" d="M446.59 829.94C445.84 847.73 441.94 864.86 434.89 881.36C430.41 891.83 424.52 901.31 417.80 910.39C417.05 911.41 416.21 912.40 414.92 913.08C417.68 908.19 420.64 903.41 423.16 898.42C429.85 885.31 434.16 871.45 436.73 856.91C440.37 836.22 440.53 815.38 437.82 794.76C435.23 775.18 427.84 757.39 412.81 743.31C396.63 728.19 365.66 723.03 346.95 734.52C340.75 738.34 335.97 743.65 332.31 749.98C330.64 752.86 332.70 754.00 334.57 755.16C344.96 761.73 353.03 770.43 358.41 781.50C362.97 790.93 364.06 800.99 363.60 811.38C363.19 821.02 361.01 830.23 357.25 839.01C351.97 851.27 344.19 861.10 330.42 864.81C319.35 867.79 310.29 863.60 301.54 857.74C306.24 858.63 310.51 860.77 315.40 861.32C332.41 863.29 347.56 854.47 354.10 838.64C361.03 821.85 361.80 804.77 356.59 787.54C353.42 777.07 347.46 768.32 337.91 762.36C329.94 757.39 314.84 761.39 310.65 769.60C309.80 771.30 310.70 771.91 312.03 772.61C314.07 773.72 316.39 773.94 318.45 775.32C328.17 781.82 327.35 794.25 324.41 802.37C321.85 809.49 317.36 815.04 309.54 817.32C305.49 818.50 301.86 818.60 298.10 816.11C301.78 815.79 305.32 816.59 308.71 815.60C317.70 812.98 323.91 803.19 323.20 792.92C322.45 782.18 316.05 774.86 305.97 773.21C300.69 772.37 300.74 772.39 303.75 768.05C307.38 762.82 311.64 758.31 317.22 755.04C320.63 753.03 321.89 749.13 324.17 746.12C334.83 732.12 348.84 724.46 366.41 723.54C377.89 722.93 389.31 723.32 400.24 727.44C412.89 732.19 421.78 741.23 428.66 752.50C438.04 767.86 443.06 784.56 445.43 802.37C446.67 811.62 447.01 820.78 446.59 829.94ZM804.81 735.70C804.30 730.98 803.55 726.25 802.70 721.53C802.27 719.20 801.81 716.88 801.35 714.55C799.19 703.89 803.19 693.93 807.33 684.41C815.30 666.01 823.86 647.89 832.02 629.62C841.43 608.49 850.66 587.31 860.06 566.18C867.02 550.55 874.00 534.94 880.85 519.24C883.32 513.55 884.92 507.08 890.76 503.08C893.62 501.11 893.89 497.50 892.58 494.21C891.32 491.11 888.92 489.29 885.53 489.05C881.87 488.78 879.37 490.74 877.63 493.68C876.44 495.69 875.59 497.89 875.74 500.34C875.89 502.62 875.18 504.70 874.16 506.69C868.25 518.13 862.31 529.56 856.35 540.98C843.63 565.23 831.08 589.56 816.76 612.92C807.36 628.29 797.37 643.26 785.57 656.98C783.03 659.93 780.34 661.10 776.36 660.32C771.18 659.33 765.80 659.45 760.59 660.15C757.07 660.64 754.19 659.96 751.55 657.87C748.55 655.52 745.54 653.17 742.68 650.68C726.79 636.74 712.78 620.97 698.60 605.36C679.19 583.96 660.54 561.99 643.43 538.72C639.09 532.81 634.32 526.99 633.95 518.85C633.74 514.10 628.28 510.15 623.80 510.06C619.80 509.96 617.48 512.02 616.44 515.68C615.17 520.09 617.70 525.37 622.35 527.77C624.46 528.84 626.30 529.81 627.70 531.96C644.33 557.50 662.60 581.86 680.38 606.57C688.91 618.45 696.54 630.95 704.01 643.53C709.63 652.98 715.20 662.43 720.80 671.85C721.96 673.79 722.57 675.85 722.57 678.13L722.57 685.47L722.57 697.93C722.59 700.76 721.74 703.35 720.51 705.92C707.16 733.55 688.16 757.17 667.05 779.01C646.55 800.21 623.15 818.12 599.13 835.18C590.48 841.31 581.64 847.10 572.16 852.62C572.33 851.85 572.28 851.48 572.45 851.36C575.07 849.26 577.71 847.17 580.38 845.11C602.89 827.71 622.78 807.75 639.65 784.82C640.49 783.71 641.95 782.62 641.13 780.97C640.23 779.15 638.31 779.59 636.79 779.66C633.73 779.81 631.94 779.08 630.54 775.74C623.51 759.01 613.72 743.92 601.75 730.32C587.16 713.80 569.96 700.52 550.40 690.29C536.71 683.14 522.29 677.72 507.32 674.23C494.38 671.20 481.22 669.11 467.84 668.24C440.07 666.45 413.13 669.60 387.22 679.92C363.96 689.18 344.21 703.50 327.71 722.40C322.09 728.80 318.19 736.48 312.49 742.73C290.18 767.08 280.02 796.26 278.96 828.66C278.62 839.20 280.00 849.93 282.83 860.31C286.98 875.45 293.23 889.50 303.41 901.60C308.93 908.16 315.23 913.93 323.11 919.72C321.31 919.38 320.73 919.38 320.22 919.16C319.28 918.78 318.38 918.32 317.46 917.83C305.13 911.48 294.42 903.00 284.97 892.87C283.78 891.61 282.54 890.26 280.43 890.93C276.82 892.12 273.21 893.26 269.58 894.38C259.40 897.48 249.18 900.58 239.00 903.68C228.94 906.76 218.86 909.79 208.83 912.91C196.42 916.79 184.07 920.88 171.61 924.64C156.83 929.10 143.33 935.71 132.43 946.93C130.88 948.51 127.87 949.96 129.04 952.43C130.03 954.54 133.06 953.40 135.17 953.43C317.15 953.45 499.13 953.45 681.13 953.45C691.75 953.45 691.36 953.28 695.26 943.64C698.31 936.05 702.09 928.32 709.56 924.18C734.37 910.44 754.07 891.47 769.14 867.62C778.33 853.11 785.60 837.65 790.76 821.19C795.68 805.56 800.36 789.89 801.23 773.36C801.28 772.49 801.37 771.52 801.81 770.82C808.93 759.64 806.10 747.46 804.81 735.70Z"/>
+<path id="eye" fill="#000000" d="M749.26 728.91L748.28 749.25C742.82 810.76 653.53 877.21 650.06 880.20L643.62 883.67C655.52 871.75 744.80 781.98 749.26 728.91Z"/>
+</g></svg></div>
+        </div>
         <blockquote>
-          <p>О улитка!<br>Взбирайся на Фудзи —<br>но медленно, медленно.</p>
-          <footer><cite>Кобаяси Исса</cite></footer>
+          <p>
+            О улитка!<br />Взбирайся на Фудзи&nbsp;—<br /><em
+              >но медленно, медленно.</em
+            >
+          </p>
+          <cite>Кобаяси Исса</cite>
         </blockquote>
       </section>
-
-      <nav class="social" aria-labelledby="social-title">
-        <h2 id="social-title" class="vh">Соцсети</h2>
-        <p class="note">Аккаунты уже наши. Роликов пока нет.</p>
-        <ul>
+      <section id="social" class="wrap split">
+        <div>
+          <div class="kicker"><i></i>Соцсети</div>
+          <h2>Где нас найти</h2>
+          <p>Аккаунты уже наши. Роликов пока нет.</p>
+        </div>
+        <ul class="links">
           <li>
             <a class="ig" href="https://www.instagram.com/studyoneself.ru">
               <span class="meta">
                 <span class="name">Instagram</span>
                 <span class="addr">@studyoneself.ru</span>
               </span>
-              <img src="assets/qr-instagram.svg" alt="" width="96" height="96" loading="lazy">
+              <img
+                src="assets/qr-instagram.svg"
+                alt=""
+                width="96"
+                height="96"
+                loading="lazy"
+              />
             </a>
           </li>
           <li>
@@ -589,7 +136,13 @@
                 <span class="name">Telegram</span>
                 <span class="addr">@studyoneself_ru</span>
               </span>
-              <img src="assets/qr-telegram.svg" alt="" width="96" height="96" loading="lazy">
+              <img
+                src="assets/qr-telegram.svg"
+                alt=""
+                width="96"
+                height="96"
+                loading="lazy"
+              />
             </a>
           </li>
           <li>
@@ -598,7 +151,13 @@
                 <span class="name">ВКонтакте</span>
                 <span class="addr">vk.com/studyoneself</span>
               </span>
-              <img src="assets/qr-vk.svg" alt="" width="96" height="96" loading="lazy">
+              <img
+                src="assets/qr-vk.svg"
+                alt=""
+                width="96"
+                height="96"
+                loading="lazy"
+              />
             </a>
           </li>
           <li>
@@ -607,7 +166,13 @@
                 <span class="name">YouTube</span>
                 <span class="addr">@studyoneself_ru</span>
               </span>
-              <img src="assets/qr-youtube.svg" alt="" width="96" height="96" loading="lazy">
+              <img
+                src="assets/qr-youtube.svg"
+                alt=""
+                width="96"
+                height="96"
+                loading="lazy"
+              />
             </a>
           </li>
           <li>
@@ -616,47 +181,93 @@
                 <span class="name">TikTok</span>
                 <span class="addr">@studyoneself.ru</span>
               </span>
-              <img src="assets/qr-tiktok.svg" alt="" width="96" height="96" loading="lazy">
+              <img
+                src="assets/qr-tiktok.svg"
+                alt=""
+                width="96"
+                height="96"
+                loading="lazy"
+              />
             </a>
           </li>
         </ul>
-      </nav>
-
-      <section class="jobs" aria-labelledby="jobs-title">
-        <h2 id="jobs-title">Нужны люди</h2>
-        <p class="lead">Напиши, если хочешь делать это с нами. Для работы даём доступ к сильным ИИ-агентам и учим ими пользоваться.</p>
-        <section class="team" aria-labelledby="team-content">
-          <h3 id="team-content">Команда контента</h3>
-          <article>
-            <h4>Контент-партнёр</h4>
-            <p>Помогаешь делать ролики Study Oneself. Снимаешь и монтируешь сам: оператор и монтажёр в одном лице. Вместе собираем идею, картинку, склейку и короткий текст к выпуску. Текст простой, без эзотерики и без давления. Всему обучим: камере, монтажу и тому, как у нас собирается ролик. Опыт медитации не обязателен. Нужны аккуратность и привычка доводить дело до конца.</p>
-          </article>
-        </section>
-        <section class="team" aria-labelledby="team-dev">
-          <h3 id="team-dev">Команда разработки</h3>
-          <article>
-            <h4>Мобильный разработчик</h4>
-            <p>Приложение уже на Dart и Flutter. Пишешь его дальше для iOS и Android и сам доводишь задачу до сборки, которая запускается.</p>
-            <ul>
-              <li>Экраны, навигация и состояние.</li>
-              <li>Вёрстка под разные размеры телефона.</li>
-              <li>Данные, которые живут на устройстве.</li>
-              <li>Звук: старт, пауза и очередь фрагментов.</li>
-              <li>Жесты там, где экран управляется ими, а не кнопками.</li>
-              <li>Запуск на симуляторе и на настоящем телефоне.</li>
-              <li>Понятный код и тесты на то, что легко сломать.</li>
-            </ul>
-            <p>Публикация в App Store и Google Play пригодится. Без неё тоже можно откликнуться.</p>
-          </article>
-        </section>
-        <p class="mail"><a href="mailto:hello@studyoneself.com">hello@studyoneself.com</a></p>
+      </section>
+      <section class="team" id="team">
+        <div class="wrap split">
+          <div>
+            <div class="kicker"><i></i>Команда</div>
+            <h2>Нужны люди</h2>
+            <p>
+              Напиши, если хочешь делать это с нами. Для работы даём доступ к
+              сильным ИИ-агентам и учим ими пользоваться.
+            </p>
+            <a class="mail" href="mailto:hello@studyoneself.com"
+              >hello@studyoneself.com</a
+            >
+          </div>
+          <div>
+            <details>
+              <summary>
+                <span><small>Команда контента</small>Контент-партнёр</span>
+              </summary>
+              <div class="requirements">
+                <p>
+                  Помогаешь делать ролики Study Oneself. Снимаешь и монтируешь
+                  сам: оператор и монтажёр в одном лице. Вместе собираем идею,
+                  картинку, склейку и короткий текст к выпуску. Текст простой,
+                  без эзотерики и без давления. Всему обучим: камере, монтажу и
+                  тому, как у нас собирается ролик. Опыт медитации не
+                  обязателен. Нужны аккуратность и привычка доводить дело до
+                  конца.
+                </p>
+                <a
+                  class="button apply"
+                  href="mailto:hello@studyoneself.com?subject=%D0%9E%D1%82%D0%BA%D0%BB%D0%B8%D0%BA%20%E2%80%94%20%D0%9A%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82-%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80"
+                  aria-label="Откликнуться на вакансию «Контент-партнёр»"
+                  >Откликнуться <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </details>
+            <details>
+              <summary>
+                <span
+                  ><small>Команда разработки</small>Мобильный разработчик</span
+                >
+              </summary>
+              <div class="requirements">
+                <p>
+                  Приложение уже на Dart и Flutter. Пишешь его дальше для iOS и
+                  Android и сам доводишь задачу до сборки, которая запускается.
+                </p>
+                <ul>
+                  <li>Экраны, навигация и состояние.</li>
+                  <li>Вёрстка под разные размеры телефона.</li>
+                  <li>Данные, которые живут на устройстве.</li>
+                  <li>Звук: старт, пауза и очередь фрагментов.</li>
+                  <li>Жесты там, где экран управляется ими, а не кнопками.</li>
+                  <li>Запуск на симуляторе и на настоящем телефоне.</li>
+                  <li>Понятный код и тесты на то, что легко сломать.</li>
+                </ul>
+                <p>
+                  Публикация в App Store и Google Play пригодится. Без неё тоже
+                  можно откликнуться.
+                </p>
+                <a
+                  class="button apply"
+                  href="mailto:hello@studyoneself.com?subject=%D0%9E%D1%82%D0%BA%D0%BB%D0%B8%D0%BA%20%E2%80%94%20%D0%9C%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%87%D0%B8%D0%BA"
+                  aria-label="Откликнуться на вакансию «Мобильный разработчик»"
+                  >Откликнуться <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </details>
+          </div>
+        </div>
       </section>
     </main>
-
-    <footer class="foot">
-      <img src="assets/logo-symbol-light.svg" alt="" width="1200" height="1155">
-      <p>Study Oneself</p>
+    <footer class="wrap mast">
+      <a class="brand" href="#top"
+        ><img src="assets/logo-horizontal-night.svg" alt="Study Oneself" /></a
+      ><a href="#top">Наверх ↑</a>
     </footer>
-  </div>
-</body>
+  <script src="pause.js"></script><script src="haiku.js"></script></body>
 </html>
