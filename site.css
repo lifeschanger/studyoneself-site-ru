@@ -758,7 +758,7 @@ header.mast { justify-content: flex-end; min-height: 56px; }
   width: 100%;
   aspect-ratio: 1.85;
 }
-.listening-scene img {
+.listening-scene svg {
   width: 28%;
   height: auto;
   position: absolute;
@@ -832,7 +832,3 @@ header.mast { justify-content: flex-end; min-height: 56px; }
   .listening-prompt { min-height: 0; }
   .listening-art { max-width: 385px; }
 }
-
-.haiku-sign { position:relative; isolation:isolate; width:min(100%,330px); }
-.haiku-sign svg { display:block; width:100%; height:auto; }
-@media(max-width:650px){.haiku-sign{width:clamp(144px,42vw,210px);}}
