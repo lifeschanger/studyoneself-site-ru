@@ -1,5 +1,5 @@
 (() => {
-  const scene = document.querySelector(".haiku-sign");
+  const scene = document.querySelector(".listening-scene svg");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const paths = [...scene.querySelectorAll("path")].map(path => {
     const original = path.getAttribute("d");
