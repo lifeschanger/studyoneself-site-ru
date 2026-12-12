@@ -15,7 +15,7 @@
     <title>Study Oneself — медитация для начинающих</title>
 
     <link rel="icon" href="assets/symbol-night.svg" />
-    <link rel="stylesheet" href="site.css?v=app-1" />
+    <link rel="stylesheet" href="site.css?v=app-2" />
   </head>
   <body id="top">
     <a class="skip" href="#main">К содержанию</a>
@@ -124,7 +124,7 @@
 
         <section class="app-gallery" aria-labelledby="screens">
           <h3 id="screens">Экраны приложения</h3>
-          <p>Выберите экран и нажмите на снимок, чтобы рассмотреть детали.</p>
+          <p>Выберите экран и нажмите на снимок. В открывшемся окне его можно увеличить в 1,5 раза.</p>
           <div class="app-showcase">
             <div class="app-choices" role="group" aria-label="Экраны приложения" hidden>
               <button type="button" aria-controls="app-catalog">
@@ -146,28 +146,28 @@
             </div>
             <div class="app-shots" aria-live="polite">
               <figure id="app-catalog">
-                <a href="assets/screens/catalog.png" aria-label="Увеличить экран каталога">
+                <a href="assets/screens/catalog.png" aria-label="Открыть снимок каталога">
                   <img src="assets/screens/catalog.png" width="1320" height="2868" loading="lazy"
                     alt="Каталог медитаций с поиском и обложками альбомов «Ритм дыхания» и «Пауза среди дня»." />
                 </a>
                 <figcaption>Выбор альбома в каталоге</figcaption>
               </figure>
               <figure id="app-question">
-                <a href="assets/screens/question.png" aria-label="Увеличить вопрос ведущего">
+                <a href="assets/screens/question.png" aria-label="Открыть снимок с вопросом ведущего">
                   <img src="assets/screens/question.png" width="1320" height="2868" loading="lazy"
                     alt="Вопрос «Дыхание стало спокойнее?» и две кнопки для ответа «Да» или «Нет»." />
                 </a>
                 <figcaption>Ответ одним касанием</figcaption>
               </figure>
               <figure id="app-steps">
-                <a href="assets/screens/steps.png" aria-label="Увеличить редактор практики">
+                <a href="assets/screens/steps.png" aria-label="Открыть снимок редактора практики">
                   <img src="assets/screens/steps.png" width="1320" height="2868" loading="lazy"
                     alt="Последовательность шагов практики «Вечерняя тишина» с записью, паузой и вопросом." />
                 </a>
                 <figcaption>Порядок шагов в редакторе</figcaption>
               </figure>
               <figure id="app-recording">
-                <a href="assets/screens/recording.png" aria-label="Увеличить экран записи голоса">
+                <a href="assets/screens/recording.png" aria-label="Открыть снимок экрана записи голоса">
                   <img src="assets/screens/recording.png" width="1320" height="2868" loading="lazy"
                     alt="Запись голоса с таймером, волной входного сигнала и кнопкой остановки." />
                 </a>
@@ -391,12 +391,10 @@
           <button autofocus>Закрыть <span aria-hidden="true">×</span></button>
         </form>
       </div>
-      <section id="viewer-image" tabindex="0" aria-label="Снимок экрана">
-        <img src="assets/screens/catalog.png" alt="" width="1320" height="2868" loading="lazy" />
-      </section>
+      <section id="viewer-image" tabindex="0" aria-label="Снимок экрана"></section>
     </dialog>
     <script src="pause.js"></script>
     <script src="feelers.js"></script>
-    <script src="gallery.js"></script>
+    <script src="gallery.js?v=app-2"></script>
   </body>
 </html>

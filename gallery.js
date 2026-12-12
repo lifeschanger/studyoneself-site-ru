@@ -6,7 +6,6 @@
   const title = document.getElementById("viewer-title");
   const zoom = document.getElementById("viewer-zoom");
   const frame = document.getElementById("viewer-image");
-  const image = frame.querySelector("img");
 
   function selectScreen(selected) {
     for (const button of buttons) {
@@ -35,8 +34,10 @@
     link.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      image.src = link.href;
-      image.alt = link.querySelector("img").alt;
+      // Do not show the previous screenshot while the new image loads.
+      const image = link.querySelector("img").cloneNode();
+      image.loading = "eager";
+      frame.replaceChildren(image);
       title.textContent = choices.querySelector('[aria-pressed="true"] span').textContent;
       link.focus({ preventScroll: true });
       setZoom(false);
@@ -47,6 +48,7 @@
 
   zoom.addEventListener("click", () => {
     // Keep the detail at the centre of the viewport in view.
+    const image = frame.querySelector("img");
     const before = image.getBoundingClientRect();
     const view = frame.getBoundingClientRect();
     const x = (view.left + frame.clientWidth / 2 - before.left) / before.width;
