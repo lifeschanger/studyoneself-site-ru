@@ -15,14 +15,17 @@
     <title>Study Oneself — медитация для начинающих</title>
 
     <link rel="icon" href="assets/symbol-night.svg" />
-    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="site.css?v=app-1" />
   </head>
   <body id="top">
     <a class="skip" href="#main">К содержанию</a>
     <header class="wrap mast">
       <nav aria-label="Разделы сайта">
-        <a href="#topics">Темы</a><a href="#author">Автор</a
-        ><a href="#social">Соцсети</a><a href="#team">Команда</a>
+        <a href="#author">Автор</a>
+        <a href="#app">Приложение</a>
+        <a href="#topics">Темы</a>
+        <a href="#social">Соцсети</a>
+        <a href="#team">Команда</a>
       </nav>
     </header>
     <main id="main">
@@ -51,7 +54,7 @@
         <p>В этой практике звучит сама комната. Выберите удобное положение и отпустите взгляд от экрана. Между подсказками можно слушать столько, сколько хочется.</p>
       </div>
       <button class="listening-back" type="button" hidden>Завершить сейчас</button>
-      <a hidden class="listening-next" href="#topics">К темам проекта ↓</a>
+      <a hidden class="listening-next" href="#app">О приложении ↓</a>
     </div>
     <button class="listening-art" type="button" aria-describedby="listening-hint" hidden>
       <span class="listening-scene" aria-hidden="true">
@@ -69,6 +72,111 @@
     <noscript><p>Прислушайтесь к звуку рядом, затем к звукам вдали. На несколько мгновений позвольте им звучать вместе.</p></noscript>
   </div>
 </section>
+      <section id="app" class="wrap mobile-app" aria-labelledby="app-title">
+        <div class="app-intro">
+          <div>
+            <p class="kicker"><i></i>Мобильное приложение</p>
+            <h2 id="app-title" lang="en">Study Oneself</h2>
+            <p class="app-status">
+              <strong>Приложение ещё в разработке.</strong>
+              В App&nbsp;Store и Google&nbsp;Play его пока нет.
+            </p>
+            <a class="text-link" href="#screens">
+              Посмотреть экраны <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div class="app-lead">
+            <p><em>«Дыхание стало спокойнее?»</em></p>
+            <p>
+              Во время медитации ведущий задаёт вопрос и ждёт.
+              Вы отвечаете «да» или «нет» одним касанием.
+              От вашего ответа зависит, что вы услышите дальше.
+            </p>
+          </div>
+        </div>
+        <div class="app-modes">
+          <article>
+            <svg class="app-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M13 26v-3a11 11 0 0 1 22 0v3" />
+              <path d="M17 23h2v10h-2a4 4 0 0 1-4-4v-2a4 4 0 0 1 4-4Zm14 0h-2v10h2a4 4 0 0 0 4-4v-2a4 4 0 0 0-4-4Z" />
+              <circle cx="24" cy="27.5" r="2.5" />
+            </svg>
+            <h3>Слушайте в своём темпе</h3>
+            <p>
+              Пауза длится столько, сколько вам нужно. Коснитесь экрана,
+              когда будете готовы продолжить. Дыхательные практики можно
+              слушать без интернета.
+            </p>
+          </article>
+          <article>
+            <svg class="app-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="19.5" y="11" width="9" height="16" rx="4.5" />
+              <path d="M15 22a9 9 0 0 0 18 0M24 31v5m-5 0h10" />
+              <circle cx="24" cy="18" r="2.5" />
+            </svg>
+            <h3>Запишите свою практику</h3>
+            <p>
+              Надиктуйте подсказки и вопросы. В студии можно расставить
+              паузы и выбрать, что прозвучит после каждого ответа.
+            </p>
+          </article>
+        </div>
+
+        <section class="app-gallery" aria-labelledby="screens">
+          <h3 id="screens">Экраны приложения</h3>
+          <p>Выберите экран и нажмите на снимок, чтобы рассмотреть детали.</p>
+          <div class="app-showcase">
+            <div class="app-choices" role="group" aria-label="Экраны приложения" hidden>
+              <button type="button" aria-controls="app-catalog">
+                <span>Каталог<span> практик</span></span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button type="button" aria-controls="app-question">
+                <span>Вопрос<span> ведущего</span></span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button type="button" aria-controls="app-steps">
+                <span>Шаги<span> практики</span></span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button type="button" aria-controls="app-recording">
+                <span>Запись<span> голоса</span></span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div class="app-shots" aria-live="polite">
+              <figure id="app-catalog">
+                <a href="assets/screens/catalog.png" aria-label="Увеличить экран каталога">
+                  <img src="assets/screens/catalog.png" width="1320" height="2868" loading="lazy"
+                    alt="Каталог медитаций с поиском и обложками альбомов «Ритм дыхания» и «Пауза среди дня»." />
+                </a>
+                <figcaption>Выбор альбома в каталоге</figcaption>
+              </figure>
+              <figure id="app-question">
+                <a href="assets/screens/question.png" aria-label="Увеличить вопрос ведущего">
+                  <img src="assets/screens/question.png" width="1320" height="2868" loading="lazy"
+                    alt="Вопрос «Дыхание стало спокойнее?» и две кнопки для ответа «Да» или «Нет»." />
+                </a>
+                <figcaption>Ответ одним касанием</figcaption>
+              </figure>
+              <figure id="app-steps">
+                <a href="assets/screens/steps.png" aria-label="Увеличить редактор практики">
+                  <img src="assets/screens/steps.png" width="1320" height="2868" loading="lazy"
+                    alt="Последовательность шагов практики «Вечерняя тишина» с записью, паузой и вопросом." />
+                </a>
+                <figcaption>Порядок шагов в редакторе</figcaption>
+              </figure>
+              <figure id="app-recording">
+                <a href="assets/screens/recording.png" aria-label="Увеличить экран записи голоса">
+                  <img src="assets/screens/recording.png" width="1320" height="2868" loading="lazy"
+                    alt="Запись голоса с таймером, волной входного сигнала и кнопкой остановки." />
+                </a>
+                <figcaption>Запись голоса в студии</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+      </section>
       <section class="topics" id="topics">
         <div class="wrap">
           <h2>Темы проекта</h2>
@@ -273,5 +381,22 @@
         ><img src="assets/logo-horizontal-night.svg" alt="Study Oneself" /></a
       ><a href="#top">Наверх ↑</a>
     </footer>
-  <script src="pause.js"></script><script src="feelers.js"></script></body>
+    <dialog id="app-viewer" aria-labelledby="viewer-title">
+      <div class="viewer-toolbar">
+        <h2 id="viewer-title">Просмотр экрана</h2>
+        <button type="button" aria-controls="viewer-image" data-reset="Уменьшить" id="viewer-zoom">
+          Увеличить 1,5×
+        </button>
+        <form method="dialog">
+          <button autofocus>Закрыть <span aria-hidden="true">×</span></button>
+        </form>
+      </div>
+      <section id="viewer-image" tabindex="0" aria-label="Снимок экрана">
+        <img src="assets/screens/catalog.png" alt="" width="1320" height="2868" loading="lazy" />
+      </section>
+    </dialog>
+    <script src="pause.js"></script>
+    <script src="feelers.js"></script>
+    <script src="gallery.js"></script>
+  </body>
 </html>
