@@ -211,7 +211,6 @@ h3 {
   padding-top: 24px;
 }
 .cards p,
-.author div > p:last-child,
 .split p {
   color: var(--muted);
   max-width: 47ch;
@@ -286,25 +285,68 @@ h3 {
 }
 .author {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-  gap: clamp(25px, 7vw, 108px);
-  align-items: center;
-  padding-block: clamp(50px, 7vw, 110px);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-areas:
+    "portrait heading"
+    "portrait lead"
+    "portrait bio";
+  column-gap: clamp(24px, 7vw, 110px);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(38px, 5vw, 75px);
 }
 .portrait {
-  display: block;
-  width: min(100%, 450px);
-  justify-self: center;
-  aspect-ratio: 1/0.98;
+  grid-area: portrait;
+  place-self: center;
+  width: min(100%, 360px);
+  height: auto;
   object-fit: cover;
   object-position: 50% 34%;
 }
+.author-heading {
+  grid-area: heading;
+  align-self: end;
+}
 .author-lead {
-  font-size: clamp(24px, 2.7vw, 43px);
-  line-height: 1.22;
-  letter-spacing: -0.03em;
-  margin-bottom: 20px;
-  max-width: 22ch;
+  grid-area: lead;
+  align-self: center;
+  font-size: clamp(24px, 2.45vw, 39px);
+  line-height: 1.28;
+  letter-spacing: -.025em;
+  max-width: 34ch;
+}
+.author-bio {
+  grid-area: bio;
+  align-self: start;
+  border-top: 1px solid var(--line);
+  margin-top: clamp(24px, 2.3vw, 36px);
+  padding-top: clamp(18px, 1.8vw, 28px);
+  max-width: 35ch;
+  font: clamp(21px, 1.9vw, 31px)/1.35 var(--serif);
+  letter-spacing: -.015em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.author-bio .kicker {
+  margin: 0 0 10px;
+}
+.author-bio a {
+  white-space: nowrap;
+  color: var(--link-ink, var(--ink));
+  font-style: italic;
+}
+.author-bio svg {
+  width: .89em;
+  height: .89em;
+  margin-left: .3em;
+  vertical-align: -.09em;
+  fill: none;
+  stroke: var(--link-ink, var(--sun));
+  stroke-width: 1.5;
+}
+.author-bio path {
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .poem {
   position: relative;
@@ -491,7 +533,6 @@ footer.mast {
     height: auto;
   }
   .hero,
-  .author,
   .split,
   .poem {
     grid-template-columns: 1fr;
@@ -532,12 +573,24 @@ footer.mast {
   .cards p {
     grid-column: 2;
   }
-  .portrait {
-    max-width: 390px;
-  }
   .author {
-    gap: 25px;
+    grid-template-columns: minmax(0, 1fr) clamp(92px, 27vw, 144px);
+    grid-template-areas:
+      "heading portrait"
+      "lead lead"
+      "bio bio";
+    column-gap: 16px;
   }
+  .author-heading { align-self: center; }
+  .author-heading h2 {
+    margin-bottom: 0;
+    font-size: clamp(33px, 9.5vw, 47px);
+  }
+  .portrait {
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .author-lead { margin-top: 24px; }
   .poem-art {
     padding: 30px var(--gutter) 0;
   }
@@ -599,10 +652,6 @@ footer.mast {
 }
 .mast nav a {
   padding: 10px 3px;
-}
-.author div > p.author-lead {
-  color: var(--ink);
-  max-width: 27ch;
 }
 .poem blockquote em {
   font-style: italic;
@@ -689,8 +738,6 @@ details[open] summary::after {
 header.mast { justify-content: flex-end; min-height: 56px; }
 .seal { grid-template-columns: .85fr 1.15fr; gap: clamp(28px,7vw,110px); }
 .master { width: min(100%,410px); justify-self: center; }
-.author { border-top: 1px solid var(--line); padding-block: clamp(38px,5vw,75px); }
-.author .portrait { max-width: 315px; }
 .poem { isolation: isolate; overflow: hidden; }
 .poem::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(8,17,13,.78),rgba(8,17,13,.9)),url("assets/boat.jpg") center 62%/cover; }
 @media(max-width:650px) {
