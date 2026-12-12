@@ -1175,3 +1175,8 @@ body:has(#app-viewer[open]) { overflow: hidden; }
 @media (max-width: 343px) {
   header.mast nav { font-size: 12.5px; column-gap: 3px; }
 }
+@media (forced-colors: active) {
+  .app-choices button[aria-pressed="true"] {
+    border-bottom: 4px double ButtonText;
+  }
+}
